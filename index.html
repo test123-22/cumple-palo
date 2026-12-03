@@ -440,44 +440,54 @@
     <!-- ==========================================================================
          6. REPRODUCTOR MUSICAL FLOTANTE CON MENÚ DESPLEGABLE (<select>)
          ========================================================================== -->
-    <div id="floating-player" class="fixed bottom-4 right-4 left-4 sm:left-auto sm:w-80 z-40 bg-white/95 backdrop-blur-md border-2 border-[#E8B4B8] rounded-2xl p-3.5 shadow-2xl transition-all">
-        <!-- Elemento de audio HTML5 -->
-        <audio id="audio-player" preload="metadata"></audio>
+    <div id="floating-player" class="fixed bottom-4 right-4 left-4 sm:left-auto sm:w-96 z-40 bg-white/95 backdrop-blur-md border-2 border-[#E8B4B8] rounded-2xl p-4 shadow-2xl transition-all">
+        <!-- Elemento de audio HTML5 (playsinline favorece la reproducción en iPhone Safari) -->
+        <audio id="audio-player" preload="metadata" playsinline></audio>
 
-        <div class="flex items-center gap-3 mb-2.5">
+        <!-- Fila superior: Disco + Estado en una línea + Título de canción -->
+        <div class="flex items-center gap-3 mb-3 min-w-0">
             <!-- Ícono de disco giratorio -->
-            <div id="vinyl-disc" class="w-10 h-10 rounded-full bg-stone-900 border-2 border-[#C86D51] flex items-center justify-center flex-shrink-0 shadow-sm relative">
-                <div class="w-3 h-3 rounded-full bg-[#E8B4B8] border border-white"></div>
+            <div id="vinyl-disc" class="w-11 h-11 rounded-full bg-stone-900 border-2 border-[#C86D51] flex items-center justify-center flex-shrink-0 shadow-sm relative">
+                <div class="w-3.5 h-3.5 rounded-full bg-[#E8B4B8] border border-white"></div>
             </div>
 
             <!-- Estado y título actual -->
             <div class="flex-1 min-w-0">
-                <p id="player-status" class="text-[10px] font-bold uppercase tracking-wider text-[#C86D51]">
+                <p id="player-status" class="text-[11px] font-bold uppercase tracking-wider text-[#C86D51] whitespace-nowrap overflow-hidden text-ellipsis">
                     Soundtrack de Palo • Listo
                 </p>
-                <p id="current-song-title" class="text-xs sm:text-sm font-semibold text-stone-800 truncate">
-                    DtMF - Bad Bunny
-            <!-- Controles Anterior, Play/Pausa y Siguiente -->
-            <div class="flex items-center gap-1 flex-shrink-0">
-                <button onclick="prevSong()" aria-label="Canción anterior" title="Canción anterior" class="w-8 h-8 rounded-full bg-rose-50 hover:bg-rose-100 text-[#C86D51] flex items-center justify-center transition active:scale-95 cursor-pointer">
-                    <i class="fas fa-backward-step text-xs"></i>
-                </button>
-                <button onclick="togglePlayPause()" id="btn-play-pause" aria-label="Reproducir o pausar" class="w-9 h-9 rounded-full bg-[#C86D51] hover:bg-[#b55c41] text-white flex items-center justify-center shadow-sm transition active:scale-95 cursor-pointer">
-                    <i id="icon-play-pause" class="fas fa-play text-xs ml-0.5"></i>
-                </button>
-                <button onclick="nextSong()" aria-label="Siguiente canción" title="Siguiente canción" class="w-8 h-8 rounded-full bg-rose-50 hover:bg-rose-100 text-[#C86D51] flex items-center justify-center transition active:scale-95 cursor-pointer">
-                    <i class="fas fa-forward-step text-xs"></i>
-                </button>
+                <p id="current-song-title" class="text-sm font-semibold text-stone-800 truncate">
+                    Bad Bunny - DtMF [4:01]
+                </p>
             </div>
         </div>
 
-        <!-- Menú desplegable (<select>) para elegir canción -->
-        <div class="relative">
-            <select id="song-selector" onchange="selectSong(this.value)" aria-label="Elegir canción" class="w-full text-xs font-medium text-stone-700 bg-[#FDFBF7] border border-stone-200 rounded-xl px-3 py-2 pr-8 appearance-none focus:outline-none focus:border-[#C86D51] cursor-pointer">
-                <!-- Opciones cargadas dinámicamente desde CANCIONES -->
-            </select>
-            <div class="pointer-events-none absolute inset-y-0 right-2.5 flex items-center text-stone-400">
-                <i class="fas fa-chevron-down text-[10px]"></i>
+        <!-- Fila inferior: Controles de transporte espaciados + Selector desplegable con gap limpio -->
+        <div class="flex items-center gap-2.5 min-w-0">
+            <!-- Controles Anterior, Play/Pausa y Siguiente con separación clara -->
+            <div class="flex items-center gap-2 flex-shrink-0">
+                <button type="button" onclick="prevSong()" aria-label="Canción anterior" title="Canción anterior" class="w-9 h-9 rounded-full bg-rose-50 hover:bg-rose-100 text-[#C86D51] flex items-center justify-center transition active:scale-95 cursor-pointer flex-shrink-0">
+                    <i class="fas fa-backward-step text-xs leading-none"></i>
+                </button>
+                <button type="button" onclick="togglePlayPause()" id="btn-play-pause" aria-label="Reproducir o pausar" class="w-10 h-10 rounded-full bg-[#C86D51] hover:bg-[#b55c41] text-white flex items-center justify-center shadow-sm transition active:scale-95 cursor-pointer flex-shrink-0">
+                    <i id="icon-play-pause" class="fas fa-play text-xs leading-none ml-0.5"></i>
+                </button>
+                <button type="button" onclick="nextSong()" aria-label="Siguiente canción" title="Siguiente canción" class="w-9 h-9 rounded-full bg-rose-50 hover:bg-rose-100 text-[#C86D51] flex items-center justify-center transition active:scale-95 cursor-pointer flex-shrink-0">
+                    <i class="fas fa-forward-step text-xs leading-none"></i>
+                </button>
+            </div>
+
+            <!-- Nota musical separada con gap y menú desplegable (<select>) ocupando el espacio restante -->
+            <div class="flex items-center gap-2 flex-1 min-w-0 bg-[#FDFBF7] border border-stone-200 rounded-xl px-2.5 py-1.5 focus-within:border-[#C86D51]">
+                <i class="fas fa-music text-xs text-[#C86D51] flex-shrink-0" aria-hidden="true"></i>
+                <div class="relative flex-1 min-w-0">
+                    <select id="song-selector" onchange="selectSong(this.value)" aria-label="Elegir canción" class="w-full min-w-0 text-xs font-medium text-stone-700 bg-transparent pr-5 py-0.5 appearance-none focus:outline-none truncate cursor-pointer">
+                        <!-- Opciones cargadas dinámicamente desde CANCIONES -->
+                    </select>
+                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center text-stone-400">
+                        <i class="fas fa-chevron-down text-[10px]"></i>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
@@ -545,15 +555,61 @@
            1. ARRAY CANCIONES: Las 9 canciones cargadas con sus nombres de archivo
            ======================================================================== */
         const CANCIONES = [
-            { titulo: "Bad Bunny - DtMF [4:01]", archivo: "dtmf.mp3" },
-            { titulo: "Ross Lynch - On My Own (Teen Beach 2) [2:31]", archivo: "Ross Lynch - On My Own (From \" Teen Beach 2\").mp3" },
-            { titulo: "Cruisin' for a Bruisin' (Teen Beach Movie) [3:16]", archivo: "Cruisin' for a Bruisin' (From \" Teen Beach Movie\"_Soundtrack Version).mp3" },
-            { titulo: "Lucho RK ft. Alleh - VAMOS PALLÁ [2:55]", archivo: "VAMOS PALLÁ - Lucho RK Ft. Alleh (Visualizer).mp3" },
-            { titulo: "Chino & Nacho - Niña Bonita [3:46]", archivo: "Chino & Nacho - Niña Bonita.mp3" },
-            { titulo: "QUEVEDO || BZRP Music Sessions #52 [3:19]", archivo: "QUEVEDO | | BZRP Music Sessions #52 (Letra) Quedate que las noches sin ti duelen.mp3" },
-            { titulo: "Eloy ft. Zion, Jowell y Randy - Fuera del planeta Remix [3:43]", archivo: "Fuera Del Planeta (Remix).mp3" },
-            { titulo: "Miley Cyrus - We Can't Stop [3:51]", archivo: "Miley Cyrus - We Can't Stop (Lyrics).mp3" },
-            { titulo: "Tom Odell - Another Love [4:08]", archivo: "Tom Odell - Another Love (Official Video).mp3" }
+            {
+                titulo: "Bad Bunny - DtMF [4:01]",
+                archivo: "dtmf.mp3",
+                alternativas: []
+            },
+            {
+                titulo: "Ross Lynch - On My Own (Teen Beach 2) [2:31]",
+                archivo: 'Ross Lynch - On My Own (From " Teen Beach 2") - DisneyMusicVEVO.mp3',
+                alternativas: [
+                    'Ross Lynch - On My Own (From " Teen Beach 2").mp3',
+                    'Ross Lynch - On My Own (From "Teen Beach 2").mp3'
+                ]
+            },
+            {
+                titulo: "Cruisin' for a Bruisin' (Teen Beach Movie) [3:16]",
+                archivo: 'Cruisin\' for a Bruisin\' (From " Teen Beach Movie"Soundtrack Version) - Release - Topic.mp3',
+                alternativas: [
+                    'Cruisin\' for a Bruisin\' (From " Teen Beach Movie"_Soundtrack Version).mp3',
+                    'Cruisin\' for a Bruisin\' (From "Teen Beach Movie" Soundtrack Version).mp3'
+                ]
+            },
+            {
+                titulo: "Lucho RK ft. Alleh - VAMOS PALLÁ [2:55]",
+                archivo: "VAMOS PALLÁ - Lucho RK Ft. Alleh (Visualizer) - Lucho RK.mp3",
+                alternativas: [
+                    "VAMOS PALLÁ - Lucho RK Ft. Alleh (Visualizer).mp3"
+                ]
+            },
+            {
+                titulo: "Chino & Nacho - Niña Bonita [3:46]",
+                archivo: "Chino & Nacho - Niña Bonita.mp3",
+                alternativas: []
+            },
+            {
+                titulo: "QUEVEDO || BZRP Music Sessions #52 [3:19]",
+                archivo: "QUEVEDO | | BZRP Music Sessions #52 (Letra) Quedate que las noches sin ti duelen - Odilon Huamani.mp3",
+                alternativas: [
+                    "QUEVEDO | | BZRP Music Sessions #52 (Letra) Quedate que las noches sin ti duelen.mp3"
+                ]
+            },
+            {
+                titulo: "Eloy ft. Zion, Jowell y Randy - Fuera del planeta Remix [3:43]",
+                archivo: "Fuera Del Planeta (Remix).mp3",
+                alternativas: []
+            },
+            {
+                titulo: "Miley Cyrus - We Can't Stop [3:51]",
+                archivo: "Miley Cyrus - We Can't Stop (Lyrics).mp3",
+                alternativas: []
+            },
+            {
+                titulo: "Tom Odell - Another Love [4:08]",
+                archivo: "Tom Odell - Another Love (Official Video).mp3",
+                alternativas: []
+            }
         ];
 
         /* ========================================================================
@@ -700,21 +756,22 @@
 
         function applyImageFallbacks() {
             const paloImg = document.getElementById('img-palo-24');
-            paloImg.onerror = function() {
-                this.onerror = null;
-                this.src = createScrapbookSvg("Paloma • 24", "Sube assets/photos/palo-24.jpg", "#FDECE6", "#9E3F4B");
-            };
+            if (paloImg) {
+                paloImg.onerror = function() {
+                    this.onerror = null;
+                    this.src = createScrapbookSvg("Paloma • 24", "Sube assets/photos/palo-24.jpg", "#FDECE6", "#9E3F4B");
+                };
+            }
 
             const canvaImg = document.getElementById('img-canva-full');
-            canvaImg.onerror = function() {
-                this.onerror = null;
-                this.src = createScrapbookSvg("Cheers to 24, Palo!", "Sube tu lámina como assets/canva-24.png", "#FAF6F0", "#C86D51");
-            };
+            if (canvaImg) {
+                canvaImg.onerror = function() {
+                    this.onerror = null;
+                    this.src = createScrapbookSvg("Cheers to 24!", "Sube assets/canva-24.png", "#FAF0EB", "#C86D51");
+                };
+            }
         }
 
-        /* ========================================================================
-           LÓGICA DEL REPRODUCTOR MUSICAL CON MENÚ DESPLEGABLE, ATRÁS Y LOOP CONTINUO
-           ======================================================================== */
         const audioPlayer = document.getElementById('audio-player');
         const songSelector = document.getElementById('song-selector');
         const currentSongTitle = document.getElementById('current-song-title');
@@ -723,20 +780,37 @@
         const vinylDisc = document.getElementById('vinyl-disc');
         let currentSongIndex = 0;
 
-        // Resuelve la ruta del archivo MP3 (si ya empieza con assets/, la respeta; si no, busca en assets/music/ y en la raíz)
-        function resolverRutasCandidatas(archivo) {
-            if (archivo.startsWith("assets/") || archivo.startsWith("http")) {
-                return [encodeURI(archivo)];
-            }
-            return [
-                encodeURI(`assets/music/${archivo}`),
-                encodeURI(archivo)
-            ];
+        // Resuelve las rutas candidatas a partir de ./assets/music/, assets/music/, ./ y la raíz
+        function resolverRutasCandidatas(song) {
+            const nombresBase = [song.archivo, ...(song.alternativas || [])].filter(Boolean);
+            const rutasUnicas = new Set();
+
+            nombresBase.forEach((nombre) => {
+                const limpio = nombre.replace(/^(\.\/|\/)/, "");
+                if (limpio.startsWith("http")) {
+                    rutasUnicas.add(encodeURI(limpio));
+                    return;
+                }
+                if (limpio.startsWith("assets/music/")) {
+                    const soloArchivo = limpio.replace(/^assets\/music\//, "");
+                    rutasUnicas.add(encodeURI(`./assets/music/${soloArchivo}`));
+                    rutasUnicas.add(encodeURI(`assets/music/${soloArchivo}`));
+                    rutasUnicas.add(encodeURI(`./${soloArchivo}`));
+                    rutasUnicas.add(encodeURI(soloArchivo));
+                } else {
+                    rutasUnicas.add(encodeURI(`./assets/music/${limpio}`));
+                    rutasUnicas.add(encodeURI(`assets/music/${limpio}`));
+                    rutasUnicas.add(encodeURI(`./${limpio}`));
+                    rutasUnicas.add(encodeURI(limpio));
+                }
+            });
+
+            return Array.from(rutasUnicas);
         }
 
         function initMusicPlayer() {
             songSelector.innerHTML = CANCIONES.map((song, idx) => 
-                `<option value="${idx}">🎵 ${song.titulo}</option>`
+                `<option value="${idx}">${song.titulo}</option>`
             ).join('');
             loadSong(0, false);
 
@@ -747,33 +821,34 @@
 
             // Sincronizar estado visual del disco y botón Play/Pausa
             audioPlayer.addEventListener('play', () => {
-                iconPlayPause.className = "fas fa-pause text-xs";
+                iconPlayPause.className = "fas fa-pause text-xs leading-none";
                 vinylDisc.classList.add('disc-spinning');
                 playerStatus.textContent = "Sonando ahora ♪";
             });
 
             audioPlayer.addEventListener('pause', () => {
-                iconPlayPause.className = "fas fa-play text-xs ml-0.5";
+                iconPlayPause.className = "fas fa-play text-xs leading-none ml-0.5";
                 vinylDisc.classList.remove('disc-spinning');
-                if (!playerStatus.textContent.includes("No encontrado")) {
+                if (!playerStatus.textContent.includes("Revisar archivo")) {
                     playerStatus.textContent = "En pausa";
                 }
             });
 
-            // Si falla la primera ruta candidata, intenta la alternativa o muestra aviso claro
+            // Si falla la ruta actual, prueba la siguiente candidata antes de mostrar el aviso
             audioPlayer.addEventListener('error', () => {
                 const pendientes = audioPlayer._fallbackUrls || [];
                 if (pendientes.length > 0) {
                     const siguienteUrl = pendientes.shift();
                     audioPlayer.src = siguienteUrl;
+                    audioPlayer.load();
                     if (audioPlayer._shouldAutoPlay) {
                         audioPlayer.play().catch(() => {});
                     }
                     return;
                 }
                 const song = CANCIONES[currentSongIndex];
-                playerStatus.textContent = "MP3 no encontrado (revisa nombre exacto)";
-                currentSongTitle.title = `Buscado: ${song.archivo}`;
+                playerStatus.textContent = "Revisar archivo o nombre exacto";
+                currentSongTitle.title = `No se encontró "${song.archivo}" en assets/music/ ni en la raíz`;
                 vinylDisc.classList.remove('disc-spinning');
             });
         }
@@ -781,12 +856,13 @@
         function loadSong(index, autoPlay = true) {
             currentSongIndex = (index + CANCIONES.length) % CANCIONES.length;
             const song = CANCIONES[currentSongIndex];
-            const candidatas = resolverRutasCandidatas(song.archivo);
+            const candidatas = resolverRutasCandidatas(song);
 
             audioPlayer._shouldAutoPlay = autoPlay;
             audioPlayer._fallbackUrls = candidatas.slice(1);
             playerStatus.textContent = "Soundtrack de Palo • Listo";
             audioPlayer.src = candidatas[0];
+            audioPlayer.load();
             songSelector.value = currentSongIndex;
             currentSongTitle.textContent = song.titulo;
             currentSongTitle.title = `${song.titulo} (${song.archivo})`;
@@ -801,14 +877,15 @@
         function togglePlayPause() {
             if (audioPlayer.paused) {
                 const song = CANCIONES[currentSongIndex];
-                const candidatas = resolverRutasCandidatas(song.archivo);
+                const candidatas = resolverRutasCandidatas(song);
                 audioPlayer._shouldAutoPlay = true;
                 audioPlayer._fallbackUrls = candidatas.slice(1);
                 if (!audioPlayer.src) {
                     audioPlayer.src = candidatas[0];
+                    audioPlayer.load();
                 }
                 audioPlayer.play().catch(() => {
-                    playerStatus.textContent = "MP3 no encontrado (revisa nombre exacto)";
+                    playerStatus.textContent = "Revisar archivo o nombre exacto";
                 });
             } else {
                 audioPlayer.pause();
