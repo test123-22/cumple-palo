@@ -457,11 +457,11 @@
                 </p>
                 <p id="current-song-title" class="text-xs sm:text-sm font-semibold text-stone-800 truncate">
                     DtMF - Bad Bunny
-                </p>
-            </div>
-
-            <!-- Controles Play/Pausa y Siguiente -->
-            <div class="flex items-center gap-1.5 flex-shrink-0">
+            <!-- Controles Anterior, Play/Pausa y Siguiente -->
+            <div class="flex items-center gap-1 flex-shrink-0">
+                <button onclick="prevSong()" aria-label="Canción anterior" title="Canción anterior" class="w-8 h-8 rounded-full bg-rose-50 hover:bg-rose-100 text-[#C86D51] flex items-center justify-center transition active:scale-95 cursor-pointer">
+                    <i class="fas fa-backward-step text-xs"></i>
+                </button>
                 <button onclick="togglePlayPause()" id="btn-play-pause" aria-label="Reproducir o pausar" class="w-9 h-9 rounded-full bg-[#C86D51] hover:bg-[#b55c41] text-white flex items-center justify-center shadow-sm transition active:scale-95 cursor-pointer">
                     <i id="icon-play-pause" class="fas fa-play text-xs ml-0.5"></i>
                 </button>
@@ -542,13 +542,18 @@
          ========================================================================== -->
     <script>
         /* ========================================================================
-           1. ARRAY CANCIONES: Sube tus .mp3 a la carpeta assets/music/ y agrégalos aquí
+           1. ARRAY CANCIONES: Las 9 canciones cargadas con sus nombres de archivo
            ======================================================================== */
         const CANCIONES = [
-            { titulo: "DtMF - Bad Bunny", archivo: "assets/music/dtmf.mp3" },
-            { titulo: "Nuestra Canción 2 (Edita el nombre)", archivo: "assets/music/cancion2.mp3" },
-            { titulo: "Nuestra Canción 3 (Edita el nombre)", archivo: "assets/music/cancion3.mp3" },
-            { titulo: "Nuestra Canción 4 (Edita el nombre)", archivo: "assets/music/cancion4.mp3" }
+            { titulo: "Bad Bunny - DtMF [4:01]", archivo: "dtmf.mp3" },
+            { titulo: "Ross Lynch - On My Own (Teen Beach 2) [2:31]", archivo: "Ross Lynch - On My Own (From \" Teen Beach 2\").mp3" },
+            { titulo: "Cruisin' for a Bruisin' (Teen Beach Movie) [3:16]", archivo: "Cruisin' for a Bruisin' (From \" Teen Beach Movie\"_Soundtrack Version).mp3" },
+            { titulo: "Lucho RK ft. Alleh - VAMOS PALLÁ [2:55]", archivo: "VAMOS PALLÁ - Lucho RK Ft. Alleh (Visualizer).mp3" },
+            { titulo: "Chino & Nacho - Niña Bonita [3:46]", archivo: "Chino & Nacho - Niña Bonita.mp3" },
+            { titulo: "QUEVEDO || BZRP Music Sessions #52 [3:19]", archivo: "QUEVEDO | | BZRP Music Sessions #52 (Letra) Quedate que las noches sin ti duelen.mp3" },
+            { titulo: "Eloy ft. Zion, Jowell y Randy - Fuera del planeta Remix [3:43]", archivo: "Fuera Del Planeta (Remix).mp3" },
+            { titulo: "Miley Cyrus - We Can't Stop [3:51]", archivo: "Miley Cyrus - We Can't Stop (Lyrics).mp3" },
+            { titulo: "Tom Odell - Another Love [4:08]", archivo: "Tom Odell - Another Love (Official Video).mp3" }
         ];
 
         /* ========================================================================
@@ -708,7 +713,7 @@
         }
 
         /* ========================================================================
-           LÓGICA DEL REPRODUCTOR MUSICAL CON MENÚ DESPLEGABLE Y LOOP CONTINUO
+           LÓGICA DEL REPRODUCTOR MUSICAL CON MENÚ DESPLEGABLE, ATRÁS Y LOOP CONTINUO
            ======================================================================== */
         const audioPlayer = document.getElementById('audio-player');
         const songSelector = document.getElementById('song-selector');
@@ -717,6 +722,17 @@
         const iconPlayPause = document.getElementById('icon-play-pause');
         const vinylDisc = document.getElementById('vinyl-disc');
         let currentSongIndex = 0;
+
+        // Resuelve la ruta del archivo MP3 (si ya empieza con assets/, la respeta; si no, busca en assets/music/ y en la raíz)
+        function resolverRutasCandidatas(archivo) {
+            if (archivo.startsWith("assets/") || archivo.startsWith("http")) {
+                return [encodeURI(archivo)];
+            }
+            return [
+                encodeURI(`assets/music/${archivo}`),
+                encodeURI(archivo)
+            ];
+        }
 
         function initMusicPlayer() {
             songSelector.innerHTML = CANCIONES.map((song, idx) => 
@@ -739,11 +755,25 @@
             audioPlayer.addEventListener('pause', () => {
                 iconPlayPause.className = "fas fa-play text-xs ml-0.5";
                 vinylDisc.classList.remove('disc-spinning');
-                playerStatus.textContent = "En pausa";
+                if (!playerStatus.textContent.includes("No encontrado")) {
+                    playerStatus.textContent = "En pausa";
+                }
             });
 
+            // Si falla la primera ruta candidata, intenta la alternativa o muestra aviso claro
             audioPlayer.addEventListener('error', () => {
-                playerStatus.textContent = "Sube el .mp3 a assets/music/";
+                const pendientes = audioPlayer._fallbackUrls || [];
+                if (pendientes.length > 0) {
+                    const siguienteUrl = pendientes.shift();
+                    audioPlayer.src = siguienteUrl;
+                    if (audioPlayer._shouldAutoPlay) {
+                        audioPlayer.play().catch(() => {});
+                    }
+                    return;
+                }
+                const song = CANCIONES[currentSongIndex];
+                playerStatus.textContent = "MP3 no encontrado (revisa nombre exacto)";
+                currentSongTitle.title = `Buscado: ${song.archivo}`;
                 vinylDisc.classList.remove('disc-spinning');
             });
         }
@@ -751,9 +781,15 @@
         function loadSong(index, autoPlay = true) {
             currentSongIndex = (index + CANCIONES.length) % CANCIONES.length;
             const song = CANCIONES[currentSongIndex];
-            audioPlayer.src = song.archivo;
+            const candidatas = resolverRutasCandidatas(song.archivo);
+
+            audioPlayer._shouldAutoPlay = autoPlay;
+            audioPlayer._fallbackUrls = candidatas.slice(1);
+            playerStatus.textContent = "Soundtrack de Palo • Listo";
+            audioPlayer.src = candidatas[0];
             songSelector.value = currentSongIndex;
             currentSongTitle.textContent = song.titulo;
+            currentSongTitle.title = `${song.titulo} (${song.archivo})`;
 
             if (autoPlay) {
                 audioPlayer.play().catch(() => {
@@ -764,8 +800,15 @@
 
         function togglePlayPause() {
             if (audioPlayer.paused) {
+                const song = CANCIONES[currentSongIndex];
+                const candidatas = resolverRutasCandidatas(song.archivo);
+                audioPlayer._shouldAutoPlay = true;
+                audioPlayer._fallbackUrls = candidatas.slice(1);
+                if (!audioPlayer.src) {
+                    audioPlayer.src = candidatas[0];
+                }
                 audioPlayer.play().catch(() => {
-                    playerStatus.textContent = "Sube el .mp3 a assets/music/";
+                    playerStatus.textContent = "MP3 no encontrado (revisa nombre exacto)";
                 });
             } else {
                 audioPlayer.pause();
@@ -774,6 +817,16 @@
 
         function selectSong(index) {
             loadSong(parseInt(index, 10), true);
+        }
+
+        function prevSong() {
+            // Si lleva más de 3 segundos reproduciéndose, reinicia la canción actual desde el inicio
+            if (audioPlayer.currentTime > 3) {
+                audioPlayer.currentTime = 0;
+                audioPlayer.play().catch(() => {});
+                return;
+            }
+            loadSong(currentSongIndex - 1, true);
         }
 
         function nextSong() {
