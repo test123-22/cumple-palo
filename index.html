@@ -772,6 +772,7 @@
             }
         }
 
+        // Reemplaza desde aquí hasta `function abrirRegaloConMusica()` para mantener un único controlador de audio
         const audioPlayer = document.getElementById('audio-player');
         const songSelector = document.getElementById('song-selector');
         const currentSongTitle = document.getElementById('current-song-title');
@@ -780,7 +781,6 @@
         const vinylDisc = document.getElementById('vinyl-disc');
         let currentSongIndex = 0;
 
-        // Resuelve las rutas candidatas a partir de ./assets/music/, assets/music/, ./ y la raíz
         function resolverRutasCandidatas(song) {
             const nombresBase = [song.archivo, ...(song.alternativas || [])].filter(Boolean);
             const rutasUnicas = new Set();
@@ -791,18 +791,11 @@
                     rutasUnicas.add(encodeURI(limpio));
                     return;
                 }
-                if (limpio.startsWith("assets/music/")) {
-                    const soloArchivo = limpio.replace(/^assets\/music\//, "");
-                    rutasUnicas.add(encodeURI(`./assets/music/${soloArchivo}`));
-                    rutasUnicas.add(encodeURI(`assets/music/${soloArchivo}`));
-                    rutasUnicas.add(encodeURI(`./${soloArchivo}`));
-                    rutasUnicas.add(encodeURI(soloArchivo));
-                } else {
-                    rutasUnicas.add(encodeURI(`./assets/music/${limpio}`));
-                    rutasUnicas.add(encodeURI(`assets/music/${limpio}`));
-                    rutasUnicas.add(encodeURI(`./${limpio}`));
-                    rutasUnicas.add(encodeURI(limpio));
-                }
+                const soloArchivo = limpio.replace(/^assets\/music\//, "");
+                rutasUnicas.add(encodeURI(`./assets/music/${soloArchivo}`));
+                rutasUnicas.add(encodeURI(`assets/music/${soloArchivo}`));
+                rutasUnicas.add(encodeURI(`./${soloArchivo}`));
+                rutasUnicas.add(encodeURI(soloArchivo));
             });
 
             return Array.from(rutasUnicas);
@@ -814,27 +807,24 @@
             ).join('');
             loadSong(0, false);
 
-            // Al terminar una canción, pasa automáticamente a la siguiente en loop continuo
             audioPlayer.addEventListener('ended', () => {
                 nextSong();
             });
 
-            // Sincronizar estado visual del disco y botón Play/Pausa
             audioPlayer.addEventListener('play', () => {
                 iconPlayPause.className = "fas fa-pause text-xs leading-none";
                 vinylDisc.classList.add('disc-spinning');
-                playerStatus.textContent = "Sonando ahora ♪";
+                playerStatus.textContent = "Reproduciendo ♪";
             });
 
             audioPlayer.addEventListener('pause', () => {
                 iconPlayPause.className = "fas fa-play text-xs leading-none ml-0.5";
                 vinylDisc.classList.remove('disc-spinning');
-                if (!playerStatus.textContent.includes("Revisar archivo")) {
+                if (!playerStatus.textContent.includes("Revisa el nombre")) {
                     playerStatus.textContent = "En pausa";
                 }
             });
 
-            // Si falla la ruta actual, prueba la siguiente candidata antes de mostrar el aviso
             audioPlayer.addEventListener('error', () => {
                 const pendientes = audioPlayer._fallbackUrls || [];
                 if (pendientes.length > 0) {
@@ -847,7 +837,7 @@
                     return;
                 }
                 const song = CANCIONES[currentSongIndex];
-                playerStatus.textContent = "Revisar archivo o nombre exacto";
+                playerStatus.textContent = "Revisa el nombre exacto del .mp3 en GitHub";
                 currentSongTitle.title = `No se encontró "${song.archivo}" en assets/music/ ni en la raíz`;
                 vinylDisc.classList.remove('disc-spinning');
             });
@@ -860,7 +850,7 @@
 
             audioPlayer._shouldAutoPlay = autoPlay;
             audioPlayer._fallbackUrls = candidatas.slice(1);
-            playerStatus.textContent = "Soundtrack de Palo • Listo";
+            playerStatus.textContent = "Cargando...";
             audioPlayer.src = candidatas[0];
             audioPlayer.load();
             songSelector.value = currentSongIndex;
@@ -885,7 +875,7 @@
                     audioPlayer.load();
                 }
                 audioPlayer.play().catch(() => {
-                    playerStatus.textContent = "Revisar archivo o nombre exacto";
+                    playerStatus.textContent = "Revisa el nombre exacto del .mp3 en GitHub";
                 });
             } else {
                 audioPlayer.pause();
@@ -897,7 +887,6 @@
         }
 
         function prevSong() {
-            // Si lleva más de 3 segundos reproduciéndose, reinicia la canción actual desde el inicio
             if (audioPlayer.currentTime > 3) {
                 audioPlayer.currentTime = 0;
                 audioPlayer.play().catch(() => {});
