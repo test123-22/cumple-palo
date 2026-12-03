@@ -1,0 +1,974 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Cumple 24, Palo! ✨</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display, Caveat, Patrick Hand y Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Patrick+Hand&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==========================================================================
+           PALETA EDITORIAL SCRAPBOOK CÁLIDA
+           ========================================================================== */
+        :root {
+            --paper-bg: #FDFBF7;
+            --paper-grid: rgba(232, 180, 184, 0.22);
+            --terracotta: #C86D51;
+            --dusty-rose: #E8B4B8;
+            --sage-green: #8A9A86;
+            --ink-dark: #362E2B;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--paper-bg);
+            color: var(--ink-dark);
+            background-image: 
+                linear-gradient(to right, var(--paper-grid) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--paper-grid) 1px, transparent 1px);
+            background-size: 26px 26px;
+            overflow-x: hidden;
+        }
+
+        .font-serif-title {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .font-handwriting {
+            font-family: 'Caveat', cursive;
+        }
+
+        .font-marker {
+            font-family: 'Patrick Hand', cursive;
+        }
+
+        /* Pétalos flotantes sutiles animados en el fondo */
+        .floating-petal {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0;
+            animation: floatPetal linear infinite;
+        }
+
+        @keyframes floatPetal {
+            0% { transform: translateY(-8vh) rotate(0deg) translateX(0px); opacity: 0; }
+            15% { opacity: 0.45; }
+            85% { opacity: 0.4; }
+            100% { transform: translateY(108vh) rotate(360deg) translateX(28px); opacity: 0; }
+        }
+
+        /* Sello postal */
+        .postmark-badge {
+            border: 2px dashed var(--terracotta);
+            background: rgba(253, 251, 247, 0.94);
+            box-shadow: 0 4px 12px rgba(54, 46, 43, 0.06);
+        }
+
+        /* Diseño tríptico inspirado en Canva ("Cheers to 24!") */
+        .canva-card {
+            background: linear-gradient(90deg, 
+                rgba(232, 180, 184, 0.28) 0%, 
+                rgba(232, 180, 184, 0.28) 13%, 
+                #FAF6F0 13.3%, 
+                #FAF6F0 86.7%, 
+                rgba(232, 180, 184, 0.28) 87%, 
+                rgba(232, 180, 184, 0.28) 100%
+            );
+            box-shadow: 0 20px 45px -12px rgba(54, 46, 43, 0.14);
+        }
+
+        @media (max-width: 768px) {
+            .canva-card {
+                background: #FAF6F0;
+            }
+        }
+
+        /* Cinta adhesiva decorativa (Washi Tape) */
+        .washi-tape {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2deg);
+            width: 90px;
+            height: 24px;
+            background-color: rgba(232, 180, 184, 0.65);
+            backdrop-filter: blur(2px);
+            border-left: 2px dashed rgba(255, 255, 255, 0.75);
+            border-right: 2px dashed rgba(255, 255, 255, 0.75);
+            z-index: 10;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+
+        .washi-tape.terracotta {
+            background-color: rgba(200, 109, 81, 0.45);
+            transform: translateX(-50%) rotate(2.5deg);
+        }
+
+        .washi-tape.sage {
+            background-color: rgba(138, 154, 134, 0.55);
+            transform: translateX(-50%) rotate(-2.5deg);
+        }
+
+        /* Tarjeta Polaroid */
+        .polaroid-card {
+            background: #FFFFFF;
+            padding: 14px 14px 32px 14px;
+            box-shadow: 0 10px 25px -5px rgba(54, 46, 43, 0.12), 0 4px 10px -2px rgba(54, 46, 43, 0.06);
+            transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.35s ease;
+            position: relative;
+        }
+
+        .polaroid-card:hover {
+            transform: scale(1.03) rotate(0deg) !important;
+            box-shadow: 0 22px 35px -5px rgba(54, 46, 43, 0.2);
+            z-index: 20;
+        }
+
+        .rotate-left { transform: rotate(-2deg); }
+        .rotate-right { transform: rotate(1.8deg); }
+        .rotate-slight-left { transform: rotate(-1.2deg); }
+        .rotate-slight-right { transform: rotate(1.4deg); }
+
+        /* Tira Photobooth vintage */
+        .photobooth-strip {
+            background: #26211F;
+            padding: 16px 14px 22px 14px;
+            box-shadow: 0 18px 35px -8px rgba(38, 33, 31, 0.35);
+        }
+
+        .photobooth-frame img {
+            transition: transform 0.45s ease, filter 0.45s ease;
+        }
+
+        /* En desktop muestra filtro vintage sutil y a todo color al pasar/tocar; en móvil siempre se ve nítido y a color */
+        @media (hover: hover) {
+            .photobooth-frame img {
+                filter: sepia(18%) contrast(1.05);
+            }
+            .photobooth-strip:hover .photobooth-frame img {
+                filter: sepia(0%) contrast(1);
+            }
+        }
+
+        /* Sobres interactivos con sello de lacre */
+        .envelope-card {
+            background: linear-gradient(145deg, #FFFDF9 0%, #F6ECE2 100%);
+            border: 1px solid #E5D4C3;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .envelope-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 28px -8px rgba(200, 109, 81, 0.22);
+        }
+
+        .wax-seal {
+            background: radial-gradient(circle at 30% 30%, #DC7A5E, #A34329);
+            box-shadow: 0 4px 10px rgba(163, 67, 41, 0.35), inset 0 1px 2px rgba(255,255,255,0.45);
+            border: 2px solid #8A341E;
+        }
+
+        /* Papel rayado para las cartas abiertas */
+        .lined-paper {
+            background-color: #FFFDF9;
+            background-image: repeating-linear-gradient(transparent, transparent 31px, #EADCD0 32px);
+            line-height: 32px;
+        }
+
+        /* Cupones de amistad */
+        .coupon-card {
+            background: #FFFDF9;
+            border: 2px dashed var(--terracotta);
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+
+        .coupon-card:hover {
+            transform: translateY(-3px);
+        }
+
+        /* Animación de disco giratorio en el reproductor */
+        @keyframes spinDisc {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .disc-spinning {
+            animation: spinDisc 4s linear infinite;
+        }
+
+        /* Confeti */
+        .confetti-piece {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            pointer-events: none;
+            z-index: 100;
+            animation: fallConfetti 3.4s ease-out forwards;
+        }
+
+        @keyframes fallConfetti {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="pb-32 selection:bg-rose-200 selection:text-stone-900 relative">
+
+    <!-- Contenedor de pétalos flotantes -->
+    <div id="petals-container" aria-hidden="true"></div>
+
+    <!-- ==========================================================================
+         1. PORTADA HERO
+         ========================================================================== -->
+    <header class="max-w-4xl mx-auto pt-10 sm:pt-14 pb-12 px-4 sm:px-6 text-center relative z-10">
+        <!-- Insignia postal -->
+        <div class="inline-flex items-center gap-2.5 postmark-badge px-4 py-2 rounded-full mb-6 rotate-[-1deg]">
+            <span class="text-base">🇵🇾</span>
+            <span class="text-xs sm:text-sm font-semibold tracking-wider uppercase text-[#C86D51]">
+                De Paraguay para ti • Edición 24 Años
+            </span>
+            <span class="text-base">✈️</span>
+        </div>
+
+        <!-- Título principal -->
+        <h1 class="font-serif-title text-4xl sm:text-6xl font-bold text-stone-800 tracking-tight leading-tight mb-4">
+            Cheers to 24, <span class="text-[#C86D51] italic">Paloma!</span>
+        </h1>
+
+        <p class="text-stone-600 text-base sm:text-lg max-w-xl mx-auto leading-relaxed mb-3">
+            Un rincón lleno de nuestros recuerdos, cartas y canciones favoritas para celebrar tu vida aunque estemos lejos.
+        </p>
+
+        <p class="font-handwriting text-2xl sm:text-3xl font-bold text-[#8A9A86] mb-8">
+            Con todo nuestro amor: Jaz, Floppy, Delfi y Clari ♥
+        </p>
+
+        <!-- Botón principal que inicia DtMF y baja suavemente -->
+        <button onclick="abrirRegaloConMusica()" class="inline-flex items-center gap-3 bg-[#C86D51] hover:bg-[#b55c41] text-white font-semibold text-base sm:text-lg px-7 py-4 rounded-full shadow-lg hover:shadow-xl transition transform active:scale-95 cursor-pointer">
+            <span>Abrir regalo con música 🎵</span>
+            <i class="fas fa-arrow-down text-sm"></i>
+        </button>
+    </header>
+
+    <!-- ==========================================================================
+         2. SECCIÓN "CHEERS TO 24!" INSPIRADA EN TU DISEÑO DE CANVA
+         ========================================================================== -->
+    <section id="cheers-24" class="max-w-5xl mx-auto px-4 sm:px-6 mb-20 relative z-10 scroll-mt-6">
+        <div class="canva-card rounded-3xl border border-stone-200/90 p-6 sm:p-10 relative overflow-hidden">
+            
+            <!-- Líneas punteadas divisorias tipo tríptico -->
+            <div class="hidden md:block absolute inset-y-0 left-[13.2%] border-l-2 border-dotted border-stone-400/50 pointer-events-none"></div>
+            <div class="hidden md:block absolute inset-y-0 right-[13.2%] border-r-2 border-dotted border-stone-400/50 pointer-events-none"></div>
+
+            <div class="max-w-2xl mx-auto text-center relative">
+                <p class="font-marker text-3xl sm:text-4xl tracking-widest text-teal-700 mb-6">
+                    C h e e r s &nbsp; t o
+                </p>
+
+                <!-- Etiquetas manuscritas superiores con flechitas -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-5 text-sm sm:text-base font-marker">
+                    <div class="bg-purple-50/95 border border-purple-200/80 text-purple-700 px-3 py-2 rounded-2xl rotate-[-2deg] shadow-xs">
+                        ✨ siempre compartiendo positividad ↘
+                    </div>
+                    <div class="bg-rose-50/95 border border-rose-200/80 text-rose-700 px-3 py-2 rounded-2xl rotate-[1.5deg] shadow-xs">
+                        💡 ingeniosa ↓
+                    </div>
+                    <div class="bg-sky-50/95 border border-sky-200/80 text-sky-700 px-3 py-2 rounded-2xl rotate-[-1.5deg] shadow-xs">
+                        ↙ 🧸 amable y tierna
+                    </div>
+                </div>
+
+                <!-- Recorte grande del número "24" en vino/terracota con foto central de Paloma -->
+                <div class="relative inline-flex items-center justify-center my-2 select-none">
+                    <!-- Fondo amarillo rayado pastel -->
+                    <div class="absolute inset-x-4 inset-y-3 bg-amber-100/90 rounded-2xl border-2 border-amber-200/80 -z-0" 
+                         style="background-image: repeating-linear-gradient(90deg, rgba(251, 191, 36, 0.18) 0px, rgba(251, 191, 36, 0.18) 14px, transparent 14px, transparent 28px);">
+                    </div>
+
+                    <span class="font-handwriting font-bold text-[115px] sm:text-[160px] leading-none text-[#9E3F4B] drop-shadow-sm z-10 -mr-3 sm:-mr-5 rotate-[-6deg]">
+                        2
+                    </span>
+
+                    <!-- Foto central de Paloma con fallback SVG ilustrado -->
+                    <div class="relative z-20 w-36 h-44 sm:w-44 sm:h-52 rounded-2xl overflow-hidden border-4 border-white shadow-xl bg-rose-50">
+                        <div class="absolute -top-1 left-1/2 -translate-x-1/2 z-30 text-2xl sm:text-3xl drop-shadow">🥳</div>
+                        <img id="img-palo-24"
+                             src="assets/photos/palo-24.jpg" 
+                             alt="Paloma cumpliendo 24 años" 
+                             class="w-full h-full object-cover">
+                    </div>
+
+                    <span class="font-handwriting font-bold text-[115px] sm:text-[160px] leading-none text-[#9E3F4B] drop-shadow-sm z-10 -ml-3 sm:-ml-5 rotate-[5deg]">
+                        4
+                    </span>
+
+                    <!-- Stickers decorativos -->
+                    <span class="absolute -top-3 -left-4 text-2xl sm:text-3xl animate-bounce" style="animation-duration: 3s;">⭐</span>
+                    <span class="absolute top-2 -right-3 text-xl sm:text-2xl">💖</span>
+                    <span class="absolute -bottom-3 left-2 text-2xl">🌼</span>
+                    <span class="absolute -bottom-2 right-2 text-xl">🧸</span>
+                </div>
+
+                <!-- Etiquetas manuscritas inferiores con flechitas -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-5 mb-8 text-sm sm:text-base font-marker">
+                    <div class="bg-pink-50/95 border border-pink-200/80 text-pink-700 px-3 py-2 rounded-2xl rotate-[2deg] shadow-xs">
+                        🛡️ valiente y súper leal ↗
+                    </div>
+                    <div class="bg-amber-50/95 border border-amber-200/80 text-amber-700 px-3 py-2 rounded-2xl rotate-[-1.5deg] shadow-xs">
+                        ↑ 🤝 amistosa y solidaria
+                    </div>
+                    <div class="bg-emerald-50/95 border border-emerald-200/80 text-emerald-700 px-3 py-2 rounded-2xl rotate-[1.5deg] shadow-xs">
+                        ↖ 🎨 creativa
+                    </div>
+                </div>
+
+                <!-- Dedicatoria exacta -->
+                <div class="bg-white/85 backdrop-blur-xs rounded-2xl p-5 sm:p-6 border border-stone-200/90 shadow-xs max-w-lg mx-auto">
+                    <p class="font-marker text-2xl sm:text-3xl text-stone-800 leading-snug mb-3">
+                        Feliz cumple Palo!<br>
+                        <span class="text-xl sm:text-2xl text-stone-700">
+                            Gracias por ser quien sos, te amamos muchísimo, sos una amiga de oro.
+                        </span>
+                    </p>
+                    <p class="font-handwriting text-2xl sm:text-3xl font-bold text-[#C86D51]">
+                        - Jaz, Floppy, Delfi, Clari
+                    </p>
+                </div>
+
+                <!-- Botón para abrir la tarjeta original de Canva en pantalla completa -->
+                <div class="mt-5">
+                    <button onclick="openCanvaModal()" class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#C86D51] hover:text-[#a6543b] bg-white/90 hover:bg-white px-4 py-2 rounded-full border border-rose-200 shadow-xs transition cursor-pointer">
+                        <i class="fas fa-expand"></i>
+                        <span>Ver tarjeta original de Canva en pantalla completa</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         3. GALERÍA DE RECUERDOS (4 POLAROIDS + TIRA PHOTOBOOTH VINTAGE)
+         ========================================================================== -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 mb-20 relative z-10">
+        <div class="text-center mb-10">
+            <span class="text-xs font-bold uppercase tracking-widest text-[#C86D51]">Momentos Guardados 📸</span>
+            <h2 class="font-serif-title text-3xl sm:text-4xl font-bold text-stone-800 mt-1 mb-2">
+                Galería de Recuerdos
+            </h2>
+            <p class="text-stone-500 text-sm sm:text-base">Toca cualquier foto para ampliarla y leer su historia</p>
+        </div>
+
+        <div class="flex flex-col lg:flex-row gap-10 items-start">
+            <!-- 4 Tarjetas estilo Polaroid -->
+            <div id="polaroid-grid" class="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-8 w-full">
+                <!-- Renderizado dinámico desde JS -->
+            </div>
+
+            <!-- Tira estilo Photobooth vintage de 4 tomas -->
+            <aside class="w-full lg:w-64 flex-shrink-0 mx-auto max-w-xs">
+                <div class="photobooth-strip rounded-xl rotate-[1.5deg] mx-auto">
+                    <div class="text-center text-stone-300 text-[10px] tracking-[0.25em] uppercase mb-3 font-mono">
+                        ★ PALO'S 24TH BOOTH ★
+                    </div>
+                    <div class="space-y-3" id="photobooth-frames">
+                        <!-- Renderizado dinámico desde JS -->
+                    </div>
+                    <div class="text-center mt-4">
+                        <p class="font-handwriting text-2xl text-amber-100">Cheers to 24! ✨</p>
+                        <p class="text-[10px] text-stone-400 font-mono mt-0.5">Toca cualquier foto para ampliar</p>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         4. SECCIÓN DE CARTAS "NOTAS PARA VOS" (4 SOBRES CON SELLO DE LACRE)
+         ========================================================================== -->
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 mb-20 relative z-10">
+        <div class="text-center mb-10">
+            <span class="text-xs font-bold uppercase tracking-widest text-[#8A9A86]">De tus amigas de oro 💌</span>
+            <h2 class="font-serif-title text-3xl sm:text-4xl font-bold text-stone-800 mt-1 mb-2">
+                Notas para vos
+            </h2>
+            <p class="text-stone-500 text-sm sm:text-base">Toca cada sobre para romper el sello de lacre y leer tu carta</p>
+        </div>
+
+        <div id="letters-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Renderizado dinámico desde JS -->
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         5. CUPONES DE AMISTAD CANJEABLES
+         ========================================================================== -->
+    <section class="max-w-4xl mx-auto px-4 sm:px-6 mb-16 relative z-10">
+        <div class="text-center mb-8">
+            <span class="text-xs font-bold uppercase tracking-widest text-[#C86D51]">Vales Oficiales 🎟️</span>
+            <h2 class="font-serif-title text-3xl sm:text-4xl font-bold text-stone-800 mt-1 mb-2">
+                Cupones de Amistad Canjeables
+            </h2>
+            <p class="text-stone-500 text-sm sm:text-base">Toca cada cupón para activarlo cuando nos volvamos a encontrar</p>
+        </div>
+
+        <div id="coupons-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <!-- Renderizado dinámico desde JS -->
+        </div>
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="text-center text-stone-500 text-sm px-4 relative z-10">
+        <p class="font-handwriting text-3xl font-bold text-[#C86D51] mb-1">¡Feliz cumple 24, Palo! Te amamos ♥</p>
+        <p class="text-xs text-stone-400">Hecho con amor por Jaz, Floppy, Delfi y Clari 🇵🇾</p>
+    </footer>
+
+    <!-- ==========================================================================
+         6. REPRODUCTOR MUSICAL FLOTANTE CON MENÚ DESPLEGABLE (<select>)
+         ========================================================================== -->
+    <div id="floating-player" class="fixed bottom-4 right-4 left-4 sm:left-auto sm:w-80 z-40 bg-white/95 backdrop-blur-md border-2 border-[#E8B4B8] rounded-2xl p-3.5 shadow-2xl transition-all">
+        <!-- Elemento de audio HTML5 -->
+        <audio id="audio-player" preload="metadata"></audio>
+
+        <div class="flex items-center gap-3 mb-2.5">
+            <!-- Ícono de disco giratorio -->
+            <div id="vinyl-disc" class="w-10 h-10 rounded-full bg-stone-900 border-2 border-[#C86D51] flex items-center justify-center flex-shrink-0 shadow-sm relative">
+                <div class="w-3 h-3 rounded-full bg-[#E8B4B8] border border-white"></div>
+            </div>
+
+            <!-- Estado y título actual -->
+            <div class="flex-1 min-w-0">
+                <p id="player-status" class="text-[10px] font-bold uppercase tracking-wider text-[#C86D51]">
+                    Soundtrack de Palo • Listo
+                </p>
+                <p id="current-song-title" class="text-xs sm:text-sm font-semibold text-stone-800 truncate">
+                    DtMF - Bad Bunny
+                </p>
+            </div>
+
+            <!-- Controles Play/Pausa y Siguiente -->
+            <div class="flex items-center gap-1.5 flex-shrink-0">
+                <button onclick="togglePlayPause()" id="btn-play-pause" aria-label="Reproducir o pausar" class="w-9 h-9 rounded-full bg-[#C86D51] hover:bg-[#b55c41] text-white flex items-center justify-center shadow-sm transition active:scale-95 cursor-pointer">
+                    <i id="icon-play-pause" class="fas fa-play text-xs ml-0.5"></i>
+                </button>
+                <button onclick="nextSong()" aria-label="Siguiente canción" title="Siguiente canción" class="w-8 h-8 rounded-full bg-rose-50 hover:bg-rose-100 text-[#C86D51] flex items-center justify-center transition active:scale-95 cursor-pointer">
+                    <i class="fas fa-forward-step text-xs"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú desplegable (<select>) para elegir canción -->
+        <div class="relative">
+            <select id="song-selector" onchange="selectSong(this.value)" aria-label="Elegir canción" class="w-full text-xs font-medium text-stone-700 bg-[#FDFBF7] border border-stone-200 rounded-xl px-3 py-2 pr-8 appearance-none focus:outline-none focus:border-[#C86D51] cursor-pointer">
+                <!-- Opciones cargadas dinámicamente desde CANCIONES -->
+            </select>
+            <div class="pointer-events-none absolute inset-y-0 right-2.5 flex items-center text-stone-400">
+                <i class="fas fa-chevron-down text-[10px]"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         MODALES (FOTOS, CARTAS Y DISEÑO ORIGINAL DE CANVA)
+         ========================================================================== -->
+    <!-- Modal Foto Ampliada -->
+    <div id="photo-modal" onclick="closePhotoModal()" class="fixed inset-0 bg-stone-950/80 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white p-4 sm:p-6 pb-7 rounded-2xl max-w-lg w-full shadow-2xl relative" onclick="event.stopPropagation()">
+            <button onclick="closePhotoModal()" aria-label="Cerrar" class="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-[#C86D51] text-white shadow-md flex items-center justify-center hover:bg-[#b55c41] transition cursor-pointer">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="aspect-square w-full overflow-hidden rounded-xl bg-stone-100 mb-4">
+                <img id="modal-img" src="" alt="Recuerdo ampliado" class="w-full h-full object-cover">
+            </div>
+            <div class="text-center px-2">
+                <span id="modal-date" class="text-xs uppercase tracking-widest text-[#C86D51] font-bold"></span>
+                <h3 id="modal-title" class="font-handwriting text-3xl font-bold text-stone-800 mt-1 mb-2"></h3>
+                <p id="modal-story" class="text-stone-600 text-sm sm:text-base leading-relaxed"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Carta Individual -->
+    <div id="letter-modal" onclick="closeLetterModal()" class="fixed inset-0 bg-stone-950/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="lined-paper border-2 border-amber-200/90 p-6 sm:p-10 rounded-2xl max-w-lg w-full shadow-2xl relative" onclick="event.stopPropagation()">
+            <button onclick="closeLetterModal()" aria-label="Cerrar carta" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-stone-100 text-stone-600 flex items-center justify-center hover:bg-stone-200 transition cursor-pointer">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="text-center mb-4">
+                <div class="wax-seal w-11 h-11 rounded-full text-white font-serif-title font-bold text-lg flex items-center justify-center mx-auto mb-2" id="letter-modal-seal">
+                    J
+                </div>
+                <h3 id="letter-modal-title" class="font-serif-title text-2xl font-bold text-stone-800"></h3>
+            </div>
+            <div id="letter-modal-body" class="text-stone-700 space-y-4 text-lg sm:text-xl font-handwriting max-h-[55vh] overflow-y-auto pr-1"></div>
+            <div class="mt-6 pt-3 border-t border-stone-300/70 text-right">
+                <p class="font-handwriting text-2xl font-bold text-[#C86D51]" id="letter-modal-sign"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Diseño Original de Canva -->
+    <div id="canva-modal" onclick="closeCanvaModal()" class="fixed inset-0 bg-stone-950/85 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white p-3 sm:p-4 rounded-2xl max-w-3xl w-full shadow-2xl relative" onclick="event.stopPropagation()">
+            <button onclick="closeCanvaModal()" aria-label="Cerrar" class="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-[#C86D51] text-white shadow-md flex items-center justify-center hover:bg-[#b55c41] transition cursor-pointer">
+                <i class="fas fa-times"></i>
+            </button>
+            <img id="img-canva-full"
+                 src="assets/canva-24.png" 
+                 alt="Tarjeta de Canva Cheers to 24!" 
+                 class="w-full h-auto rounded-xl max-h-[80vh] object-contain mx-auto">
+            <p class="text-center text-xs text-stone-500 mt-2">
+                Tarjeta especial "Cheers to 24!" • Jaz, Floppy, Delfi y Clari
+            </p>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         JAVASCRIPT: AQUÍ SOLO TIENES QUE EDITAR ESTOS 3 ARRAYS (CANCIONES, FOTOS, CARTAS)
+         ========================================================================== -->
+    <script>
+        /* ========================================================================
+           1. ARRAY CANCIONES: Sube tus .mp3 a la carpeta assets/music/ y agrégalos aquí
+           ======================================================================== */
+        const CANCIONES = [
+            { titulo: "DtMF - Bad Bunny", archivo: "assets/music/dtmf.mp3" },
+            { titulo: "Nuestra Canción 2 (Edita el nombre)", archivo: "assets/music/cancion2.mp3" },
+            { titulo: "Nuestra Canción 3 (Edita el nombre)", archivo: "assets/music/cancion3.mp3" },
+            { titulo: "Nuestra Canción 4 (Edita el nombre)", archivo: "assets/music/cancion4.mp3" }
+        ];
+
+        /* ========================================================================
+           2. ARRAY FOTOS: Sube tus .jpg a assets/photos/ (foto1.jpg a foto4.jpg y booth1.jpg a booth4.jpg)
+           ======================================================================== */
+        const FOTOS = [
+            {
+                src: "assets/photos/foto1.jpg",
+                title: "Nuestras tardes juntas",
+                date: "Recuerdo #1",
+                story: "Cualquier plan con vos siempre termina siendo el mejor recuerdo. ¡Extrañando estas juntadas!",
+                rotation: "rotate-left",
+                tape: ""
+            },
+            {
+                src: "assets/photos/foto2.jpg",
+                title: "Risas que curan todo",
+                date: "Recuerdo #2",
+                story: "Nadie nos hace reír como vos, Palo. Gracias por siempre compartir tanta positividad.",
+                rotation: "rotate-right",
+                tape: "terracotta"
+            },
+            {
+                src: "assets/photos/foto3.jpg",
+                title: "El equipo completo",
+                date: "Jaz, Floppy, Delfi, Clari & Palo",
+                story: "No importa en qué parte del mundo estemos, esta amistad es para toda la vida.",
+                rotation: "rotate-slight-left",
+                tape: "sage"
+            },
+            {
+                src: "assets/photos/foto4.jpg",
+                title: "Brindando por tus 24",
+                date: "Cheers to 24!",
+                story: "Por todos los sueños que estás cumpliendo y por el reencuentro que ya se viene.",
+                rotation: "rotate-slight-right",
+                tape: ""
+            }
+        ];
+
+        const FOTOS_BOOTH = [
+            { src: "assets/photos/booth1.jpg", title: "Toma 1 • Photobooth", date: "Cheers to 24!", story: "¡Primera pose para festejar tus 24 años!" },
+            { src: "assets/photos/booth2.jpg", title: "Toma 2 • Photobooth", date: "Cheers to 24!", story: "Siempre sonriendo y contagiando alegría." },
+            { src: "assets/photos/booth3.jpg", title: "Toma 3 • Photobooth", date: "Cheers to 24!", story: "Amigas de oro por siempre." },
+            { src: "assets/photos/booth4.jpg", title: "Toma 4 • Photobooth", date: "Cheers to 24!", story: "¡Feliz vuelta al sol, Palo!" }
+        ];
+
+        /* ========================================================================
+           3. ARRAY CARTAS: Personaliza los mensajes de Jaz, Floppy, Delfi y Clari
+           ======================================================================== */
+        const CARTAS = [
+            {
+                initial: "J",
+                author: "Jaz",
+                tag: "De Jaz para Palo",
+                title: "¡Feliz 24, amiga de oro!",
+                preview: "Gracias por ser quien sos y contagiar siempre esa energía...",
+                content: [
+                    "¡Feliz cumple Palo! No sabés cuánto te extraño y lo feliz que me hace verte cumplir 24 años brillando así.",
+                    "Gracias por ser siempre esa persona que comparte positividad, que escucha con el corazón y que hace que cualquier momento sea mil veces mejor.",
+                    "Aunque hoy estemos lejos, estoy brindando por vos y deseando que este nuevo año te regale todo lo lindo que te merecés."
+                ],
+                sign: "Te amo muchísimo, Jaz ♥"
+            },
+            {
+                initial: "F",
+                author: "Floppy",
+                tag: "De Floppy para Palo",
+                title: "Cheers to 24 años juntas!",
+                preview: "Por tu creatividad, tus ocurrencias y nuestra amistad...",
+                content: [
+                    "¡Feliz vuelta al sol, Palo! Qué suerte la nuestra de tener en nuestras vidas a alguien tan ingeniosa, creativa y leal como vos.",
+                    "Extraño nuestras charlas infinitas y reírnos de cualquier cosa hasta que nos duela la panza. Nadie tiene tu chispa.",
+                    "Que estos 24 vengan cargados de aventuras increíbles allá donde estás. ¡Nos vemos pronto para festejar como corresponde!"
+                ],
+                sign: "Con todo mi cariño, Floppy ✨"
+            },
+            {
+                initial: "D",
+                author: "Delfi",
+                tag: "De Delfi para Palo",
+                title: "A la distancia pero cerquita",
+                preview: "Un recordatorio de lo valiente y tierna que sos...",
+                content: [
+                    "¡Feliz cumple amiga hermosa! Hoy celebro tu vida y admiro muchísimo lo valiente que sos por ir tras tus sueños.",
+                    "Sos de esas personas amables, tiernas y solidarias que dejan huella en todos lados. La distancia no cambia ni un poquito lo que significás para mí.",
+                    "¡Disfrutá tu día al máximo, comé algo riquísimo y acordate que acá tenés a tu fan número uno!"
+                ],
+                sign: "Te quiero infinito, Delfi 💛"
+            },
+            {
+                initial: "C",
+                author: "Clari",
+                tag: "De Clari para Palo",
+                title: "Para nuestra amiga de oro",
+                preview: "Por mil recuerdos más y nuestro próximo abrazo...",
+                content: [
+                    "¡Feliz 24 Palo! Qué lindo poder armarte este pedacito de nosotras para acompañarte en tu día especial.",
+                    "Gracias por ser tan incondicional, por estar siempre a pesar de los kilómetros y por ser literalmente una amiga de oro.",
+                    "Ya estoy contando los días para volver a abrazarte y ponernos al día en persona. ¡Te amamos!"
+                ],
+                sign: "Siempre juntas, Clari 🌸"
+            }
+        ];
+
+        /* ========================================================================
+           CUPONES DE AMISTAD
+           ======================================================================== */
+        const CUPONES = [
+            {
+                emoji: "🕰️",
+                title: "Vale por una salida sin mirar el reloj",
+                desc: "Para ponernos al día de absolutamente todo con Jaz, Floppy, Delfi y Clari apenas nos veamos.",
+                code: "SALIDA-24"
+            },
+            {
+                emoji: "🍕",
+                title: "Vale por maratón de chismes y comida rica",
+                desc: "Incluye tu comida y postre favorito mientras nos reímos como siempre.",
+                code: "CHISMES-VIP"
+            },
+            {
+                emoji: "🤗",
+                title: "Vale por un abrazo enorme apenas nos veamos",
+                desc: "Canjeable en el aeropuerto o en la puerta de tu casa con lágrimas de felicidad incluidas.",
+                code: "ABRAZO-ORO"
+            }
+        ];
+
+        /* ========================================================================
+           FALLBACKS SVG ARTÍSTICOS (Para que nunca haya imágenes rotas en vista previa)
+           ======================================================================== */
+        function createScrapbookSvg(label, sublabel, bgHex = "#FAF0EB", accentHex = "#C86D51") {
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+                <rect width="600" height="600" fill="${bgHex}"/>
+                <circle cx="300" cy="240" r="95" fill="${accentHex}" opacity="0.16"/>
+                <circle cx="300" cy="220" r="46" fill="${accentHex}" opacity="0.35"/>
+                <path d="M215 350 C215 295, 385 295, 385 350" fill="${accentHex}" opacity="0.35"/>
+                <text x="300" y="425" font-family="Georgia, serif" font-size="28" font-weight="bold" fill="#362E2B" text-anchor="middle">${label}</text>
+                <text x="300" y="462" font-family="sans-serif" font-size="16" fill="#786C66" text-anchor="middle">${sublabel}</text>
+            </svg>`;
+            return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+        }
+
+        function applyImageFallbacks() {
+            const paloImg = document.getElementById('img-palo-24');
+            paloImg.onerror = function() {
+                this.onerror = null;
+                this.src = createScrapbookSvg("Paloma • 24", "Sube assets/photos/palo-24.jpg", "#FDECE6", "#9E3F4B");
+            };
+
+            const canvaImg = document.getElementById('img-canva-full');
+            canvaImg.onerror = function() {
+                this.onerror = null;
+                this.src = createScrapbookSvg("Cheers to 24, Palo!", "Sube tu lámina como assets/canva-24.png", "#FAF6F0", "#C86D51");
+            };
+        }
+
+        /* ========================================================================
+           LÓGICA DEL REPRODUCTOR MUSICAL CON MENÚ DESPLEGABLE Y LOOP CONTINUO
+           ======================================================================== */
+        const audioPlayer = document.getElementById('audio-player');
+        const songSelector = document.getElementById('song-selector');
+        const currentSongTitle = document.getElementById('current-song-title');
+        const playerStatus = document.getElementById('player-status');
+        const iconPlayPause = document.getElementById('icon-play-pause');
+        const vinylDisc = document.getElementById('vinyl-disc');
+        let currentSongIndex = 0;
+
+        function initMusicPlayer() {
+            songSelector.innerHTML = CANCIONES.map((song, idx) => 
+                `<option value="${idx}">🎵 ${song.titulo}</option>`
+            ).join('');
+            loadSong(0, false);
+
+            // Al terminar una canción, pasa automáticamente a la siguiente en loop continuo
+            audioPlayer.addEventListener('ended', () => {
+                nextSong();
+            });
+
+            // Sincronizar estado visual del disco y botón Play/Pausa
+            audioPlayer.addEventListener('play', () => {
+                iconPlayPause.className = "fas fa-pause text-xs";
+                vinylDisc.classList.add('disc-spinning');
+                playerStatus.textContent = "Sonando ahora ♪";
+            });
+
+            audioPlayer.addEventListener('pause', () => {
+                iconPlayPause.className = "fas fa-play text-xs ml-0.5";
+                vinylDisc.classList.remove('disc-spinning');
+                playerStatus.textContent = "En pausa";
+            });
+
+            audioPlayer.addEventListener('error', () => {
+                playerStatus.textContent = "Sube el .mp3 a assets/music/";
+                vinylDisc.classList.remove('disc-spinning');
+            });
+        }
+
+        function loadSong(index, autoPlay = true) {
+            currentSongIndex = (index + CANCIONES.length) % CANCIONES.length;
+            const song = CANCIONES[currentSongIndex];
+            audioPlayer.src = song.archivo;
+            songSelector.value = currentSongIndex;
+            currentSongTitle.textContent = song.titulo;
+
+            if (autoPlay) {
+                audioPlayer.play().catch(() => {
+                    playerStatus.textContent = "Toca Play para escuchar";
+                });
+            }
+        }
+
+        function togglePlayPause() {
+            if (audioPlayer.paused) {
+                audioPlayer.play().catch(() => {
+                    playerStatus.textContent = "Sube el .mp3 a assets/music/";
+                });
+            } else {
+                audioPlayer.pause();
+            }
+        }
+
+        function selectSong(index) {
+            loadSong(parseInt(index, 10), true);
+        }
+
+        function nextSong() {
+            loadSong(currentSongIndex + 1, true);
+        }
+
+        function abrirRegaloConMusica() {
+            loadSong(0, true);
+            document.getElementById('cheers-24').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        /* ========================================================================
+           RENDERIZADO DE GALERÍA, CARTAS Y CUPONES
+           ======================================================================== */
+        function renderPhotos() {
+            const grid = document.getElementById('polaroid-grid');
+            grid.innerHTML = FOTOS.map((foto, idx) => {
+                const fallbackSvg = createScrapbookSvg(foto.title, `assets/photos/foto${idx + 1}.jpg`, "#FAF0EB", "#C86D51");
+                return `
+                    <div onclick="openPhotoModal('polaroid', ${idx})" class="polaroid-card rounded-sm cursor-pointer ${foto.rotation}">
+                        <div class="washi-tape ${foto.tape}"></div>
+                        <div class="aspect-square w-full overflow-hidden bg-stone-100 mb-3">
+                            <img src="${foto.src}" 
+                                 onerror="this.onerror=null; this.src='${fallbackSvg}';" 
+                                 alt="${foto.title}" 
+                                 class="w-full h-full object-cover transition duration-500 hover:scale-105">
+                        </div>
+                        <div class="text-center">
+                            <p class="font-handwriting text-2xl font-bold text-stone-800 leading-tight">${foto.title}</p>
+                            <p class="text-xs text-stone-400 mt-1">${foto.date}</p>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const booth = document.getElementById('photobooth-frames');
+            booth.innerHTML = FOTOS_BOOTH.map((item, idx) => {
+                const fallbackSvg = createScrapbookSvg(`Toma #${idx + 1}`, `assets/photos/booth${idx + 1}.jpg`, "#38312E", "#E8B4B8");
+                return `
+                    <div onclick="openPhotoModal('booth', ${idx})" class="photobooth-frame aspect-[4/3] w-full overflow-hidden rounded-xs bg-stone-800 border border-stone-700 cursor-pointer">
+                        <img src="${item.src}" 
+                             onerror="this.onerror=null; this.src='${fallbackSvg}';" 
+                             alt="${item.title}" 
+                             class="w-full h-full object-cover">
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderLetters() {
+            const grid = document.getElementById('letters-grid');
+            grid.innerHTML = CARTAS.map((carta, idx) => `
+                <div onclick="openLetterModal(${idx})" class="envelope-card rounded-2xl p-6 cursor-pointer relative group">
+                    <div class="flex items-center gap-4">
+                        <div class="wax-seal w-12 h-12 rounded-full text-white font-serif-title font-bold text-xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition">
+                            ${carta.initial}
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-[#C86D51] bg-rose-100/80 px-2.5 py-0.5 rounded-full mb-1">
+                                ${carta.tag}
+                            </span>
+                            <h3 class="font-serif-title text-xl font-bold text-stone-800 truncate">
+                                ${carta.title}
+                            </h3>
+                            <p class="text-sm text-stone-500 truncate">${carta.preview}</p>
+                        </div>
+                        <div class="text-[#C86D51] group-hover:translate-x-1 transition">
+                            <i class="fas fa-envelope-open-text text-lg"></i>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderCoupons() {
+            const grid = document.getElementById('coupons-grid');
+            grid.innerHTML = CUPONES.map((c, idx) => `
+                <div id="coupon-${idx}" class="coupon-card rounded-2xl p-5 flex flex-col justify-between shadow-sm">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-3xl">${c.emoji}</span>
+                            <span class="text-[10px] font-mono uppercase tracking-widest text-stone-400 bg-stone-100 px-2 py-1 rounded">
+                                #${c.code}
+                            </span>
+                        </div>
+                        <h3 class="font-serif-title text-lg font-bold text-stone-800 mb-1.5">${c.title}</h3>
+                        <p class="text-xs sm:text-sm text-stone-600 leading-relaxed mb-4">${c.desc}</p>
+                    </div>
+                    <button onclick="redeemCoupon(${idx})" id="coupon-btn-${idx}" class="w-full py-2.5 px-3 rounded-xl bg-rose-50 hover:bg-[#C86D51] text-[#C86D51] hover:text-white font-semibold text-xs sm:text-sm transition cursor-pointer">
+                        Canjear cupón 🎟️
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function redeemCoupon(idx) {
+            const btn = document.getElementById(`coupon-btn-${idx}`);
+            const card = document.getElementById(`coupon-${idx}`);
+            btn.textContent = "¡Cupón Canjeado! ✨";
+            btn.className = "w-full py-2.5 px-3 rounded-xl bg-[#8A9A86] text-white font-semibold text-xs sm:text-sm transition";
+            card.style.borderStyle = "solid";
+            card.style.borderColor = "#8A9A86";
+            lanzarConfeti();
+        }
+
+        /* ========================================================================
+           MODALES Y EFECTOS VISUALES
+           ======================================================================== */
+        function openPhotoModal(type, idx) {
+            const item = type === 'polaroid' ? FOTOS[idx] : FOTOS_BOOTH[idx];
+            const fallbackSvg = createScrapbookSvg(item.title, item.src, "#FAF0EB", "#C86D51");
+            const img = document.getElementById('modal-img');
+            img.src = item.src;
+            img.onerror = function() { this.onerror = null; this.src = fallbackSvg; };
+            document.getElementById('modal-date').textContent = item.date;
+            document.getElementById('modal-title').textContent = item.title;
+            document.getElementById('modal-story').textContent = item.story;
+            
+            const modal = document.getElementById('photo-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closePhotoModal() {
+            const modal = document.getElementById('photo-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openLetterModal(idx) {
+            const carta = CARTAS[idx];
+            document.getElementById('letter-modal-seal').textContent = carta.initial;
+            document.getElementById('letter-modal-title').textContent = carta.title;
+            document.getElementById('letter-modal-sign').textContent = carta.sign;
+            document.getElementById('letter-modal-body').innerHTML = carta.content.map(p => `<p>${p}</p>`).join('');
+            
+            const modal = document.getElementById('letter-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeLetterModal() {
+            const modal = document.getElementById('letter-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openCanvaModal() {
+            const modal = document.getElementById('canva-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCanvaModal() {
+            const modal = document.getElementById('canva-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function createPetals() {
+            const container = document.getElementById('petals-container');
+            const symbols = ['🌸', '✨', '🌼', '💛'];
+            for (let i = 0; i < 14; i++) {
+                const el = document.createElement('div');
+                el.className = 'floating-petal text-sm sm:text-base';
+                el.textContent = symbols[i % symbols.length];
+                el.style.left = Math.random() * 98 + 'vw';
+                el.style.animationDuration = (Math.random() * 10 + 12) + 's';
+                el.style.animationDelay = (Math.random() * 8) + 's';
+                container.appendChild(el);
+            }
+        }
+
+        function lanzarConfeti() {
+            const colors = ['#C86D51', '#E8B4B8', '#8A9A86', '#F59E0B', '#9E3F4B'];
+            for (let i = 0; i < 55; i++) {
+                const confeti = document.createElement('div');
+                confeti.className = 'confetti-piece rounded-sm';
+                confeti.style.left = Math.random() * 100 + 'vw';
+                confeti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confeti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                confeti.style.animationDelay = (Math.random() * 0.4) + 's';
+                document.body.appendChild(confeti);
+                setTimeout(() => confeti.remove(), 4500);
+            }
+        }
+
+        window.onload = function() {
+            applyImageFallbacks();
+            initMusicPlayer();
+            renderPhotos();
+            renderLetters();
+            renderCoupons();
+            createPetals();
+        };
+    </script>
+</body>
+</html>
